@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buyzo — Store</title>
+<style>
+:root{font-family:system-ui,Arial;color:#18221d;background:#f7f9f7;--g:#176b4d;--line:#e4eae6}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid var(--line);padding:16px}main{max-width:1100px;margin:auto;padding:20px}.brand{font-size:28px;font-weight:900;color:var(--g)}.hero{background:linear-gradient(115deg,#164f3d,#27845d);color:white;padding:28px;border-radius:20px;margin:14px 0}.hero h1{margin:0 0 8px}.status{padding:12px;border-radius:12px;background:#fff4df;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}.price{font-weight:800;font-size:18px}.muted{color:#66736b;font-size:13px}button{background:var(--g);color:white;border:0;border-radius:10px;padding:10px 13px;cursor:pointer}input{padding:10px;border:1px solid var(--line);border-radius:9px;width:100%;margin:5px 0 12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}img{width:100%;height:130px;object-fit:cover;border-radius:10px;background:#f3f6f3}@media(max-width:500px){main{padding:12px}}
+</style></head><body><header><div class="brand">buy<span style="color:#f0a12b">zo</span></div><div class="muted">Everyday shopping, made simpler</div></header>
+<main><section class="hero"><h1>More choice. Everyday value.</h1><p>Shop essentials from Buyzo.</p><div class="row"><input id="search" placeholder="Search products…" style="max-width:360px;background:white"><button id="refresh">Refresh products</button><a href="./admin.html" style="color:white">Admin</a></div></section>
+<div class="status" id="status">Database not configured. Add your Supabase project URL and anon key in this file to load live products. This page will not accept real orders or payments.</div>
+<section class="grid" id="products"></section></main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='YOUR_SUPABASE_URL', SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const configured=!SUPABASE_URL.includes('YOUR_')&&!SUPABASE_ANON_KEY.includes('YOUR_');
+const status=document.querySelector('#status'), grid=document.querySelector('#products'); let all=[];
+const money=p=>'₹'+(p/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+function render(){const q=document.querySelector('#search').value.toLowerCase();const items=all.filter(p=>(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q));grid.innerHTML=items.map(p=>`<article class="card"><img src="${p.image_url||''}" alt="" onerror="this.style.display='none'"><p class="muted">${escapeHtml(p.category)}</p><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description||'')}</p><p class="price">${money(p.price_paise)}</p><p class="muted">${p.stock_quantity>0?'In stock':'Currently unavailable'}</p></article>`).join('')||'<p>No matching products.</p>'}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){if(!configured){status.textContent='Setup required: configure Supabase URL and anon key. No database is connected yet.';return}
+const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await supabase.from('products').select('id,name,description,category,price_paise,image_url,stock_quantity').eq('is_active',true).order('name');
+if(error){status.textContent='Could not load products: '+error.message;return}all=data||[];status.textContent=`Connected to Buyzo catalogue. ${all.length} active products loaded. Checkout is not enabled in this starter.`;render()}
+document.querySelector('#refresh').addEventListener('click',load);document.querySelector('#search').addEventListener('input',render);load();
+</script></body></html>
