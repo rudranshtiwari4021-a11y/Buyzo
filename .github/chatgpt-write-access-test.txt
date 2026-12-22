@@ -1,0 +1,1 @@
+Temporary diagnostic file used to verify ChatGPT GitHub write access. Safe to delete after test.
