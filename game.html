@@ -12,7 +12,7 @@
 </main><nav class="bottomnav" aria-label="Main navigation"><a href="./index.html"><span class="ico">⌂</span>Home</a><a href="./delivery.html"><span class="ico">🚚</span>Delivery</a><a href="./orders.html"><span class="ico">📦</span>Orders</a><a href="./game.html" class="active"><span class="ico">🎮</span>Games</a><a href="./chat.html"><span class="ico">💬</span>Chat</a></nav>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
-const db=createClient('https://czvebdslntlnqxqzloaa.supabase.co','sb_publishable_uY9yG2eylIycJ-mkzUN4Ow_nQBKMUW_');
+const db=createClient('https://czvebdslntlnqxqzloaa.supabase.co','sb_publishable_uY9yG2eylIycJ-mkzUN4Ow_nQBKMUW_');const $=id=>document.getElementById(id);
 const icons=['🍪','🥛','🍞','🧼','✏️','🍯'];let first=null,lock=false,moves=0,pairs=0,deck=[];
 const board=document.getElementById('board'),movesEl=document.getElementById('moves'),pairsEl=document.getElementById('pairs'),message=document.getElementById('message');
 function start(){first=null;lock=false;moves=0;pairs=0;movesEl.textContent='0';pairsEl.textContent='0';message.textContent='Ready? Find the six pairs.';deck=[...icons,...icons].sort(()=>Math.random()-.5);board.innerHTML='';deck.forEach((icon,i)=>{const b=document.createElement('button');b.className='tile';b.type='button';b.textContent='?';b.setAttribute('aria-label','Hidden card '+(i+1));b.dataset.icon=icon;b.addEventListener('click',()=>flip(b));board.appendChild(b)})}
