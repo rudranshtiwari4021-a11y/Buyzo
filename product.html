@@ -6,6 +6,25 @@
 .bottomnav{position:fixed;z-index:50;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e1e9e1;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #123f3010}.bottomnav a{text-decoration:none;color:#506157;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.bottomnav .ico{font-size:20px}.bottomnav a.active{color:#176b4d;font-weight:800}body{padding-bottom:78px}
 .photo-holder{width:100%}.photo-holder img{width:100%;height:var(--photo-height,310px);object-fit:contain}.fallback-product{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,#eef7ed,#fff4dd);border-radius:12px;padding:10px;text-align:center;color:#285a40;overflow:hidden}.fallback-product span{font-size:48px}.fallback-product strong{font-size:12px;letter-spacing:.5px}.fallback-product small{font-size:10px;line-height:1.2;color:#52665a;max-width:100%;overflow-wrap:anywhere}@media(max-width:700px){.fallback-product span{font-size:40px}}\n
 .quick-cart{position:fixed;right:12px;bottom:82px;z-index:45;width:min(320px,calc(100vw - 24px));background:#fff;border:1px solid #dce9df;border-radius:15px;box-shadow:0 8px 28px #123f3030;padding:10px 12px;color:#173d2b}.quick-cart[hidden]{display:none}.quick-cart.minimized .quick-cart-body{display:none}.quick-cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.quick-cart button{border:0;border-radius:9px;padding:8px 10px;font-weight:800;cursor:pointer}.quick-cart .minimise{background:#edf5ef;color:#176b4d;width:32px;padding:4px}.quick-cart-body p{font-size:12px;color:#607066;margin:8px 0}.quick-cart-actions{display:flex;gap:8px}.quick-cart-actions a{flex:1;text-align:center;border-radius:9px;padding:9px 10px;text-decoration:none;font-size:12px;font-weight:800}.quick-cart-actions .view{background:#edf5ef;color:#176b4d}.quick-cart-actions .checkout{background:#176b4d;color:white}@media(max-width:420px){.quick-cart{right:8px;bottom:78px;width:min(285px,calc(100vw - 16px));padding:9px 10px}}
+
+/* Premium product imagery and detail layout */
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f8f5;color:#17251d}
+body{background:#f7f8f5}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.panel{border-color:#e6ebe4;border-radius:20px;box-shadow:0 8px 28px #173c2609}
+.product{gap:30px}
+.photo-wrap{min-height:390px;border:1px solid #e8ece5;background:radial-gradient(circle at 50% 35%,#fff 0,#f5f7f1 68%,#eef3eb 100%);border-radius:20px;padding:24px}
+.photo-wrap img{height:350px;object-fit:contain;mix-blend-mode:multiply}
+.fallback-product{background:linear-gradient(145deg,#f8faf5,#edf4e9);border:1px solid #e5ece1;border-radius:15px}
+.price{letter-spacing:-.8px}
+.info-tile{border-radius:14px;background:#f8faf6}
+.mini{border-color:#e6ebe4;border-radius:15px;transition:transform .18s,box-shadow .18s}
+.mini:hover{transform:translateY(-2px);box-shadow:0 10px 24px #173c2610}
+.mini img{background:linear-gradient(145deg,#fbfcf9,#f1f4ed);mix-blend-mode:multiply}
+button{transition:filter .15s,transform .15s}
+button:hover{filter:brightness(.97)}
+@media(max-width:700px){.photo-wrap{min-height:260px;padding:15px}.photo-wrap img{height:230px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style></head><body>
 <header><div class="brand">buy<span style="color:#f0a12b">zo</span>.</div><a href="./index.html">← Back to shop</a></header>
 <main><p class="crumb"><a href="./index.html">Home</a> / <span id="crumbName">Product details</span></p>
