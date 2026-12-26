@@ -50,7 +50,39 @@ button:hover{filter:brightness(.97)}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hero{padding:22px 18px 15px;border-radius:18px}.card .image-frame{height:145px}.card .image-frame img{height:129px!important}.grid{gap:10px}.card{padding:9px}.search-suggestions{max-height:300px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-#cartItems{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-right:3px}.layout aside .panel{position:sticky;top:12px}.layout aside h2{font-size:19px;margin:2px 0 10px}.cartitem{padding:7px 0;font-size:13px}.cartitem .row{gap:5px;margin-top:5px}.cartitem .row button{padding:5px 9px}.cartitem>button{align-self:center;padding:7px 9px;font-size:11px}.cart-reward{margin-top:10px;padding:10px;border:1px solid #f3d9a4;background:#fff8e9;border-radius:11px;font-size:12px;line-height:1.45}.cart-reward a{display:inline-block;margin-top:7px;color:#176b4d;font-weight:800;text-decoration:none}@media(max-width:700px){.layout aside .panel{position:static}#cartItems{max-height:160px}}\n</style></head><body><header class="sitehead"><div class="brand">buy<span style="color:#f0a12b">zo</span><span class="brand-dot">.</span></div><div class="headnote">Your neighbourhood grocery store</div><a class="admin-link" href="./reviews.html">Reviews ↗</a><a class="admin-link" href="./admin.html" style="margin-left:0">Store admin ↗</a><a class="admin-link" href="./shopkeeper.html" style="margin-left:0">Sell on Buyzo ↗</a></header>
+#cartItems{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-right:3px}.layout aside .panel{position:sticky;top:12px}.layout aside h2{font-size:19px;margin:2px 0 10px}.cartitem{padding:7px 0;font-size:13px}.cartitem .row{gap:5px;margin-top:5px}.cartitem .row button{padding:5px 9px}.cartitem>button{align-self:center;padding:7px 9px;font-size:11px}.cart-reward{margin-top:10px;padding:10px;border:1px solid #f3d9a4;background:#fff8e9;border-radius:11px;font-size:12px;line-height:1.45}.cart-reward a{display:inline-block;margin-top:7px;color:#176b4d;font-weight:800;text-decoration:none}@media(max-width:700px){.layout aside .panel{position:static}#cartItems{max-height:160px}}\n</style><style id="buyzo-refresh">
+/* Buyzo storefront refinement: mobile-first, clear hierarchy, accessible focus */
+:root{scroll-behavior:smooth}
+:focus-visible{outline:3px solid #f0a12b;outline-offset:3px}
+.sitehead{position:sticky;top:0;z-index:60;box-shadow:0 4px 18px #183c2708}
+.admin-link{font-size:13px;padding:8px 10px;border-radius:9px}
+.hero{border-radius:24px;min-height:250px}
+.hero-copy>p{font-size:15px}
+.hero-tags span{background:#ffffff0d}
+.category-strip{box-shadow:0 8px 25px #183c2707}
+.category-pill{transition:background .15s,transform .15s}
+.category-pill:active{transform:scale(.97)}
+.product-heading h2,.section-heading h2{font-size:clamp(20px,2.5vw,27px)}
+.card{border:1px solid #e8ece5;box-shadow:0 5px 18px #183c2708}
+.card:hover{border-color:#c7dccb}
+.card button{min-height:42px}
+.panel{border-radius:17px}
+.delivery-cta{min-height:46px;display:flex;align-items:center;justify-content:center}
+#status{border:1px solid #dce9dd;line-height:1.5}
+.buyzo-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.buyzo-benefit{background:#fff;border:1px solid #e6ebe3;border-radius:15px;padding:15px;display:flex;gap:10px;align-items:flex-start}
+.buyzo-benefit-icon{font-size:23px;line-height:1.2}
+.buyzo-benefit strong{display:block;font-size:13px;margin-bottom:4px;color:#203c2b}
+.buyzo-benefit p{margin:0;color:#66736b;font-size:12px;line-height:1.5}
+.buyzo-footer{background:#143f30;color:#f3f8f3;margin-top:32px;padding:26px max(18px,calc((100% - 1100px)/2)) 100px}
+.buyzo-footer-inner{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.buyzo-footer a{color:#e6f3e8;text-decoration:none;font-size:13px}
+.buyzo-footer a:hover{text-decoration:underline}
+.buyzo-footer p{color:#c6d9cc;font-size:12px;line-height:1.6;max-width:480px}
+.buyzo-footer-links{display:flex;gap:12px 18px;flex-wrap:wrap;align-content:flex-start}
+@media(max-width:600px){.buyzo-benefits{grid-template-columns:1fr;gap:8px}.buyzo-benefit{padding:12px}.hero{border-radius:18px}.buyzo-footer{padding:22px 16px 100px}.headnote{max-width:135px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head><body><header class="sitehead"><div class="brand">buy<span style="color:#f0a12b">zo</span><span class="brand-dot">.</span></div><div class="headnote">Your neighbourhood grocery store</div><a class="admin-link" href="./reviews.html">Reviews ↗</a><a class="admin-link" href="./shopkeeper.html" style="margin-left:0">Sell on Buyzo ↗</a></header>
 <main><div class="hero-search"><div class="searchbox"><span>⌕</span><input id="search" placeholder="Search by product, brand or category…" aria-label="Search groceries" autocomplete="off" aria-controls="searchSuggestions"><div id="searchSuggestions" class="search-suggestions hidden" role="listbox" aria-label="Product suggestions"></div></div><button id="settingsToggle" type="button" aria-expanded="false">⚙ Filters</button><button id="refresh" type="button" class="refresh-btn">Refresh</button></div>
 <div id="settingsPanel" class="panel hidden" style="margin-top:14px;color:#18221d"><h3 style="margin:0 0 10px">Shop settings & filters</h3><div class="formgrid">
 <div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
@@ -62,7 +94,12 @@ button:hover{filter:brightness(.97)}
 <div class="status" id="status" role="status">Connecting to Buyzo catalogue…</div>
 <section class="category-strip"><div class="section-heading"><div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>What do you need today?</h2></div><span class="muted">Tap a category to explore</span></div><div class="category-pills"><button type="button" data-quick-category="" class="category-pill active">🛒 All items</button><button type="button" data-quick-category="Snacks" class="category-pill">🥨 Snacks</button><button type="button" data-quick-category="Biscuits" class="category-pill">🍪 Biscuits</button><button type="button" data-quick-category="Chocolates & Candy" class="category-pill">🍫 Chocolates</button><button type="button" data-quick-category="Staples" class="category-pill">🌾 Staples</button><button type="button" data-quick-category="Pulses & Dal" class="category-pill">🫘 Dal & pulses</button><button type="button" data-quick-category="Personal Care" class="category-pill">🧼 Personal care</button><button type="button" data-quick-category="Cleaning" class="category-pill">🧹 Cleaning</button></div></section>
 <div class="layout"><section><div class="product-heading"><div><span class="eyebrow dark">THE KIRANA SHELF</span><h2>Branded favourites</h2></div><span id="resultCount" class="muted"></span></div><section class="grid" id="products"></section></section>
-<aside><section class="panel"><h2>Your cart <span id="cartCount" class="muted">(0 items)</span></h2><div id="cartItems">Your cart is empty.</div><p><strong>Subtotal: <span id="subtotal">₹0.00</span></strong></p><div id="cartReward"></div><a id="goDelivery" class="delivery-cta" href="./delivery.html">Continue to checkout →</a></section></aside></div></main>
+<aside><section class="panel"><h2>Your cart <span id="cartCount" class="muted">(0 items)</span></h2><div id="cartItems">Your cart is empty.</div><p><strong>Subtotal: <span id="subtotal">₹0.00</span></strong></p><div id="cartReward"></div><a id="goDelivery" class="delivery-cta" href="./delivery.html">Continue to checkout →</a></section></aside></div><section class="buyzo-benefits" aria-label="Shopping benefits">
+<div class="buyzo-benefit"><span class="buyzo-benefit-icon" aria-hidden="true">🧺</span><div><strong>Everyday essentials</strong><p>Browse grocery staples and familiar kirana brands in one place.</p></div></div>
+<div class="buyzo-benefit"><span class="buyzo-benefit-icon" aria-hidden="true">₹</span><div><strong>Clear cart total</strong><p>Review item prices, quantities and subtotal before continuing.</p></div></div>
+<div class="buyzo-benefit"><span class="buyzo-benefit-icon" aria-hidden="true">📍</span><div><strong>Check delivery details</strong><p>Review your delivery information during checkout before placing an order.</p></div></div>
+</section>
+<footer class="buyzo-footer"><div class="buyzo-footer-inner"><div><div class="brand" style="color:#fff">buy<span style="color:#f0a12b">zo</span><span style="color:#f0a12b">.</span></div><p>Your neighbourhood grocery store. Browse daily essentials, check your cart, and review delivery details before ordering.</p><p>Product availability, prices and delivery eligibility are subject to the details shown on the site at checkout.</p></div><nav class="buyzo-footer-links" aria-label="Footer navigation"><a href="./index.html">Shop groceries</a><a href="./orders.html">My orders</a><a href="./chat.html">Help & chat</a><a href="./reviews.html">Customer reviews</a><a href="./shopkeeper.html">Sell on Buyzo</a></nav></div></footer></main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://czvebdslntlnqxqzloaa.supabase.co';
