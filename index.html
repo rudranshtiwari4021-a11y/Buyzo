@@ -100,6 +100,7 @@ button:hover{filter:brightness(.97)}
 <div class="buyzo-benefit"><span class="buyzo-benefit-icon" aria-hidden="true">📍</span><div><strong>Check delivery details</strong><p>Review your delivery information during checkout before placing an order.</p></div></div>
 </section>
 <footer class="buyzo-footer"><div class="buyzo-footer-inner"><div><div class="brand" style="color:#fff">buy<span style="color:#f0a12b">zo</span><span style="color:#f0a12b">.</span></div><p>Your neighbourhood grocery store. Browse daily essentials, check your cart, and review delivery details before ordering.</p><p>Product availability, prices and delivery eligibility are subject to the details shown on the site at checkout.</p></div><nav class="buyzo-footer-links" aria-label="Footer navigation"><a href="./index.html">Shop groceries</a><a href="./orders.html">My orders</a><a href="./chat.html">Help & chat</a><a href="./reviews.html">Customer reviews</a><a href="./shopkeeper.html">Sell on Buyzo</a></nav></div></footer></main>
+<section id="floatingCart" class="floating-cart" hidden aria-label="Quick cart"><div class="floating-cart-head"><span>🛒 <strong id="floatCount">0 items</strong> · <strong id="floatTotal">₹0</strong></span><button type="button" id="minimizeCart" class="float-min" aria-expanded="true" aria-label="Minimise cart">−</button></div><div id="floatingCartDetails" class="floating-cart-details"><p id="floatSummary">Your items are ready.</p><div class="floating-actions"><button type="button" id="viewCart" class="float-secondary">View cart</button><a id="floatCheckout" href="./delivery.html" class="float-primary">Checkout →</a></div></div></section>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://czvebdslntlnqxqzloaa.supabase.co';
@@ -147,5 +148,5 @@ $('search').addEventListener('input',()=>{renderProducts();renderSuggestions()})
 load();
 </script>
 <nav class="bottomnav" aria-label="Main navigation"><a href="./index.html" class="active"><span class="ico">⌂</span>Home</a><a href="./delivery.html" ><span class="ico">🚚</span>Delivery</a><a href="./orders.html" ><span class="ico">📦</span>Orders</a><a href="./game.html" ><span class="ico">🎮</span>Games</a><a href="./chat.html" ><span class="ico">💬</span>Chat</a></nav>
-<section id="floatingCart" class="floating-cart" hidden aria-label="Quick cart"><div class="floating-cart-head"><span>🛒 <strong id="floatCount">0 items</strong> · <strong id="floatTotal">₹0</strong></span><button type="button" id="minimizeCart" class="float-min" aria-expanded="true" aria-label="Minimise cart">−</button></div><div id="floatingCartDetails" class="floating-cart-details"><p id="floatSummary">Your items are ready.</p><div class="floating-actions"><button type="button" id="viewCart" class="float-secondary">View cart</button><a id="floatCheckout" href="./delivery.html" class="float-primary">Checkout →</a></div></div></section>
+
 </body></html>
