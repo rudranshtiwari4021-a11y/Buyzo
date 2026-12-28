@@ -43,12 +43,15 @@ function startSellerOrderAlerts(shopId){
  if(activeSellerShopId===shopId&&sellerOrderChannel)return;
  if(sellerOrderChannel)db.removeChannel(sellerOrderChannel);
  activeSellerShopId=shopId;
+ const handleOrderItem=payload=>{
+  const i=payload.new||{};
+  sellerToast('Buyzo order update for '+(shop?.shop_name||'your shop'),(i.product_name||'Grocery item')+' × '+(i.quantity||1));
+  showSellerDeviceNotification('Buyzo order for '+(shop?.shop_name||'your shop'),(i.product_name||'Grocery item')+' × '+(i.quantity||1)).catch(()=>{});
+  setTimeout(loadSellerOrders,500);
+ };
  sellerOrderChannel=db.channel('buyzo-shop-orders-'+shopId)
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'order_items',filter:'shop_id=eq.'+shopId},payload=>{
-   const i=payload.new||{};sellerToast('New order for '+(shop?.shop_name||'your shop'),(i.product_name||'Grocery item')+' × '+(i.quantity||1));
-   showSellerDeviceNotification('New Buyzo order for '+(shop?.shop_name||'your shop'),(i.product_name||'Grocery item')+' × '+(i.quantity||1)).catch(()=>{});
-   setTimeout(loadSellerOrders,500);
-  })
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'order_items',filter:'shop_id=eq.'+shopId},handleOrderItem)
+  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'order_items',filter:'shop_id=eq.'+shopId},handleOrderItem)
   .subscribe();
 }
 $('refreshSellerOrders').addEventListener('click',loadSellerOrders);
