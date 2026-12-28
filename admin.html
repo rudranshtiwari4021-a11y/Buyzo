@@ -74,7 +74,7 @@ function renderOrders(){
  const needs=o=>['pending_payment','confirmed','processing'].includes(o.status);
  const filtered=cachedOrders.filter(o=>{if(filter==='pending'&&!needs(o))return false;if(['confirmed','processing','shipped','delivered','cancelled'].includes(filter)&&o.status!==filter)return false;if(filter==='unassigned'&&!o.items.some(i=>!i.shop_id))return false;const hay=[o.order_number,o.customer_name,o.shipping_name,o.customer_phone,o.shipping_phone,o.shipping_postal_code,o.shipping_address,o.status,...o.items.map(i=>i.product_name)].join(' ').toLowerCase();return !q||hay.includes(q)});
  const unassigned=cachedOrders.reduce((n,o)=>n+o.items.filter(i=>!i.shop_id).length,0);
- $('ordersSummary').textContent=cachedOrders.length+' orders · '+cachedOrders.filter(needs).length+' need attention · '+unassigned+' items need shop assignment';
+ $('ordersSummary').textContent=cachedOrders.length+' orders · '+cachedOrders.filter(needs).length+' need attention · '+unassigned+' items need shop assignment'+((window.buyzoApprovedShops||[]).length?'':' · No approved shops yet — approve a shopkeeper above to enable routing.');
  if(!filtered.length){$('ordersCards').innerHTML='<div class="notice">'+(cachedOrders.length?'No orders match this search or filter.':'No orders have been recorded yet. Place a test order from the storefront to verify checkout.')+'</div>';return}
  const shops=window.buyzoApprovedShops||[],shopOptions='<option value="">Assign to approved shop…</option>'+shops.map(x=>'<option value="'+x.id+'">'+esc(x.shop_name)+'</option>').join('');
  $('ordersCards').innerHTML=filtered.map(o=>{
