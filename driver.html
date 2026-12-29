@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buyzo Driver GPS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{font-family:system-ui,Arial;color:#18221d;background:#f5f8f5;--g:#176b4d;--line:#e0e8e2}*{box-sizing:border-box}body{margin:0;padding-bottom:28px}header{background:#164f3d;color:#fff;padding:18px}main{max-width:750px;margin:auto;padding:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}.muted{color:#66736b;font-size:13px;line-height:1.5}label{font-weight:700;font-size:14px}input,button{font:inherit;padding:11px;border-radius:9px;border:1px solid #dce5dc;margin:5px 0 12px;width:100%}button{background:var(--g);color:white;border:0;font-weight:750}button:disabled{opacity:.5}.secondary{background:#eaf5ed;color:#176b4d}.notice{background:#edf7f0;padding:12px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.hidden{display:none!important}.order{border-top:1px solid #e4eae4;padding:12px 0}.pill{display:inline-block;padding:5px 9px;background:#edf5ef;border-radius:99px;font-size:12px;font-weight:700}#map{height:260px;border-radius:12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:500px){main{padding:10px}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong style="font-size:23px">buyzo / Driver GPS</strong><p class="muted" style="color:#dfefe4;margin-bottom:0">Website-based tracking for assigned deliveries</p></header>
+<main>
+<section class="panel">
+<h2>Driver sign in</h2>
+<p class="muted">Sign in using your assigned driver account. GPS sharing is opt-in and only runs while this page is open. Keep the phone awake for more reliable test updates.</p>
+<form id="login"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Sign in</button></form>
+<button id="logout" class="secondary hidden" type="button">Sign out</button>
+<div id="notice" class="notice" role="status">Sign in to load deliveries assigned to your driver account.</div>
+</section>
+<section id="dashboard" class="panel hidden">
+<h2>Assigned deliveries</h2><p class="muted">Only active deliveries assigned to your account can share GPS. Location is not transmitted until you select a delivery and press Start sharing.</p>
+<div id="orders"></div>
+<div id="activePanel" class="hidden"><h3 id="activeTitle">Selected delivery</h3><p><span id="sharingState" class="pill">Sharing stopped</span></p><div class="actions"><button type="button" id="start">Start sharing GPS</button><button type="button" id="stop" class="secondary" disabled>Stop sharing</button></div><p class="muted" id="gpsStatus">GPS sharing is stopped.</p><div id="map"></div></div>
+</section>
+</main>
+<script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
+const sb=createClient('https://czvebdslntlnqxqzloaa.supabase.co','sb_publishable_uY9yG2eylIycJ-mkzUN4Ow_nQBKMUW_');
+const $=id=>document.getElementById(id);let driver=null,orders=[],activeOrder=null,watchId=null,map=null,marker=null,lastSent=0,sending=false;
+function msg(t){$('notice').textContent=t}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setSharing(on){$('sharingState').textContent=on?'GPS sharing active':'Sharing stopped';$('start').disabled=on;$('stop').disabled=!on}
+async function enter(){
+ const {data:{user},error}=await sb.auth.getUser();
+ if(error||!user){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');return}
+ const {data:profile,error:pe}=await sb.from('profiles').select('role').eq('id',user.id).single();
+ if(pe||profile?.role!=='driver'){await sb.auth.signOut();msg('This account is not registered as a Buyzo driver. Ask the administrator to assign and configure a driver account.');return}
+ driver=user;$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');await load()
+}
+async function load(){
+ const {data,error}=await sb.from('orders').select('id,order_number,status,shipping_address,shipping_city,tracking_started_at').eq('assigned_driver_id',driver.id).in('status',['confirmed','processing','shipped']).order('created_at',{ascending:false}).limit(30);
+ if(error){msg('Could not load assigned deliveries: '+error.message);return}
+ orders=data||[];$('orders').innerHTML=orders.map(o=>'<div class="order"><strong>Order #'+esc(o.order_number||o.id.slice(0,8))+'</strong><p>'+esc(o.status)+' · '+esc([o.shipping_address,o.shipping_city].filter(Boolean).join(', '))+'</p><button type="button" data-select="'+o.id+'">Select this delivery</button></div>').join('')||'<p>No active deliveries are assigned to this account.</p>';
+ msg('Loaded '+orders.length+' active assigned delivery/deliveries.')
+}
+function selectOrder(o){if(watchId!==null)stopSharing();activeOrder=o;$('activePanel').classList.remove('hidden');$('activeTitle').textContent='Order #'+(o.order_number||o.id.slice(0,8));if(!map){map=L.map('map').setView([25.3,82.7],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map)}setTimeout(()=>map.invalidateSize(),100)}
+async function sendPosition(pos){
+ if(!activeOrder||sending)return;
+ const now=Date.now();if(now-lastSent<4000)return;
+ sending=true;
+ try{
+  const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Your session expired. Sign in again.');
+  const res=await fetch('https://czvebdslntlnqxqzloaa.supabase.co/functions/v1/buyzo-driver-location',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_uY9yG2eylIycJ-mkzUN4Ow_nQBKMUW_','Authorization':'Bearer '+session.access_token},body:JSON.stringify({orderId:activeOrder.id,latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracyM:Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:null})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'GPS update was rejected');
+  lastSent=now;const ll=[pos.coords.latitude,pos.coords.longitude];if(!marker)marker=L.marker(ll).addTo(map).bindPopup('Your shared driver location');else marker.setLatLng(ll);map.setView(ll,16);
+  $('gpsStatus').textContent='Location sent at '+new Date(data.updatedAt).toLocaleTimeString()+' · accuracy ±'+Math.round(pos.coords.accuracy||0)+' m';
+ }catch(e){$('gpsStatus').textContent=e.message||'Could not share location.'}
+ finally{sending=false}
+}
+function stopSharing(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}setSharing(false);$('gpsStatus').textContent='GPS sharing stopped. This page will no longer send new locations.'}
+function startSharing(){
+ if(!activeOrder){$('gpsStatus').textContent='Select a delivery first.';return}
+ if(!navigator.geolocation){$('gpsStatus').textContent='This browser does not support GPS location.';return}
+ $('gpsStatus').textContent='Requesting device location permission…';
+ watchId=navigator.geolocation.watchPosition(sendPosition,e=>{$('gpsStatus').textContent=e.code===1?'Location permission was denied. Allow location access in your browser settings and retry.':e.code===2?'Your current location is unavailable. Check device location settings and retry.':'GPS timed out. Keep the page open and retry.';stopSharing()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+ setSharing(true);$('gpsStatus').textContent='Waiting for a GPS fix… Keep this page open while testing.'
+}
+$('login').addEventListener('submit',async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){msg('Sign-in failed: '+error.message);return}await enter()});
+$('orders').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(b){const o=orders.find(x=>x.id===b.dataset.select);if(o)selectOrder(o)}});
+$('start').addEventListener('click',startSharing);$('stop').addEventListener('click',stopSharing);
+$('logout').addEventListener('click',async()=>{stopSharing();await sb.auth.signOut();location.reload()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&watchId!==null)$('gpsStatus').textContent='Driver page is in the background. Browser GPS may pause; keep this tab open for reliable testing.'});
+sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')stopSharing()});enter();
+</script>
+</body></html>
