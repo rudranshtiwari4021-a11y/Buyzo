@@ -44,7 +44,12 @@ for update to authenticated using (
   and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'driver')
   and exists (select 1 from public.orders o where o.id = order_id and o.assigned_driver_id = auth.uid()
     and o.status in ('confirmed','processing','shipped'))
-) with check (driver_id = auth.uid());
+) with check (
+  driver_id = auth.uid()
+  and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'driver')
+  and exists (select 1 from public.orders o where o.id = order_id and o.assigned_driver_id = auth.uid()
+    and o.status in ('confirmed','processing','shipped'))
+);
 
 drop policy if exists "Admin reads order tracking" on public.order_tracking_locations;
 create policy "Admin reads order tracking" on public.order_tracking_locations
