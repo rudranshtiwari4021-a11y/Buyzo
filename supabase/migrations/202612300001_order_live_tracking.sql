@@ -52,6 +52,9 @@ for select to authenticated using (
   exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
 );
 
+-- Grant Data API access to signed-in users; row access remains restricted by RLS.
+grant select, insert, update on public.order_tracking_locations to authenticated;
+
 -- Enable Supabase Realtime for customer map refreshes (safe to run repeatedly).
 do $$
 begin
