@@ -82,7 +82,27 @@ button:hover{filter:brightness(.97)}
 .buyzo-footer-links{display:flex;gap:12px 18px;flex-wrap:wrap;align-content:flex-start}
 @media(max-width:600px){.buyzo-benefits{grid-template-columns:1fr;gap:8px}.buyzo-benefit{padding:12px}.hero{border-radius:18px}.buyzo-footer{padding:22px 16px 100px}.headnote{max-width:135px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-</style></head><body><header class="sitehead"><div class="brand">buy<span style="color:#f0a12b">zo</span><span class="brand-dot">.</span></div><div class="headnote">Your neighbourhood grocery store</div><a class="admin-link" href="./reviews.html">Reviews ↗</a><a class="admin-link" href="./shopkeeper.html" style="margin-left:0">Sell on Buyzo ↗</a></header>
+</style><style id="buyzo-menu-style">
+.menu-trigger{width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #e1e9e1;border-radius:12px;background:#f5f8f3;color:#176b4d;font-size:24px;display:inline-flex;align-items:center;justify-content:center}
+.sitehead .brand{flex-shrink:0}.menu-scrim{position:fixed;inset:0;background:#10251bb0;z-index:200;opacity:0;pointer-events:none;transition:opacity .18s}.menu-scrim.open{opacity:1;pointer-events:auto}.buyzo-drawer{position:fixed;z-index:201;top:0;bottom:0;left:0;width:min(330px,88vw);background:#fff;box-shadow:12px 0 35px #0002;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto;padding:0 14px calc(20px + env(safe-area-inset-bottom))}.buyzo-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 4px 16px;border-bottom:1px solid #e5ebe3}.drawer-brand{font-size:27px;font-weight:950;letter-spacing:-1px;color:#176b4d}.drawer-close{background:#edf5ef;color:#176b4d;font-size:22px;padding:5px 12px}.drawer-label{font-size:10px;letter-spacing:1.3px;font-weight:850;color:#78867b;margin:18px 8px 7px}.drawer-link{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:11px;text-decoration:none;color:#23372b;font-size:14px;font-weight:650}.drawer-link:hover,.drawer-link:focus-visible{background:#edf6ee;color:#176b4d}.drawer-link .drawer-icon{width:25px;text-align:center;font-size:19px}.drawer-link.admin{background:#176b4d;color:white;margin-top:10px}.drawer-link.admin:hover{background:#12563d}.drawer-foot{margin-top:auto;padding:18px 8px 0;color:#738075;font-size:11px;line-height:1.5}@media(prefers-reduced-motion:reduce){.buyzo-drawer,.menu-scrim{transition:none}}
+</style></head><body><header class="sitehead"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Open Buyzo menu" aria-controls="buyzoDrawer" aria-expanded="false">☰</button><div class="brand">buy<span style="color:#f0a12b">zo</span><span class="brand-dot">.</span></div><div class="headnote">Your neighbourhood grocery store</div><a class="admin-link" href="./reviews.html">Reviews ↗</a><a class="admin-link" href="./shopkeeper.html" style="margin-left:0">Sell on Buyzo ↗</a></header><div class="menu-scrim" id="menuScrim" hidden></div>
+<aside class="buyzo-drawer" id="buyzoDrawer" aria-label="Buyzo navigation" aria-hidden="true">
+ <div class="drawer-head"><div class="drawer-brand">buy<span style="color:#f0a12b">zo</span>.</div><button class="drawer-close" id="menuClose" type="button" aria-label="Close menu">×</button></div>
+ <div class="drawer-label">SHOP</div>
+ <a class="drawer-link" href="./index.html"><span class="drawer-icon">⌂</span>Home</a>
+ <a class="drawer-link" href="./index.html#search"><span class="drawer-icon">⌕</span>Search products</a>
+ <a class="drawer-link" href="./index.html#settingsPanel"><span class="drawer-icon">⚙</span>Categories & filters</a>
+ <a class="drawer-link" href="./delivery.html"><span class="drawer-icon">🚚</span>Delivery & checkout</a>
+ <a class="drawer-link" href="./orders.html"><span class="drawer-icon">📦</span>My orders</a>
+ <a class="drawer-link" href="./track.html"><span class="drawer-icon">🗺️</span>Track delivery</a>
+ <a class="drawer-link" href="./reviews.html"><span class="drawer-icon">★</span>Reviews</a>
+ <a class="drawer-link" href="./game.html"><span class="drawer-icon">🎮</span>Games & rewards</a>
+ <a class="drawer-link" href="./chat.html"><span class="drawer-icon">💬</span>Chat & support</a>
+ <div class="drawer-label">SELL & MANAGE</div>
+ <a class="drawer-link" href="./shopkeeper.html"><span class="drawer-icon">🏪</span>Sell on Buyzo</a>
+ <a class="drawer-link admin" href="./admin.html"><span class="drawer-icon">🔐</span>Admin sign in <span style="margin-left:auto">→</span></a>
+ <div class="drawer-foot">Buyzo · Your neighbourhood grocery store</div>
+</aside>
 <main><div class="hero-search"><div class="searchbox"><span>⌕</span><input id="search" placeholder="Search by product, brand or category…" aria-label="Search groceries" autocomplete="off" aria-controls="searchSuggestions"><div id="searchSuggestions" class="search-suggestions hidden" role="listbox" aria-label="Product suggestions"></div></div><button id="settingsToggle" type="button" aria-expanded="false">⚙ Filters</button><button id="refresh" type="button" class="refresh-btn">Refresh</button></div>
 <div id="settingsPanel" class="panel hidden" style="margin-top:14px;color:#18221d"><h3 style="margin:0 0 10px">Shop settings & filters</h3><div class="formgrid">
 <div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
@@ -149,4 +169,10 @@ load();
 </script>
 <nav class="bottomnav" aria-label="Main navigation"><a href="./index.html" class="active"><span class="ico">⌂</span>Home</a><a href="./delivery.html" ><span class="ico">🚚</span>Delivery</a><a href="./orders.html" ><span class="ico">📦</span>Orders</a><a href="./track.html"><span class="ico">🗺️</span>Track</a><a href="./game.html" ><span class="ico">🎮</span>Games</a><a href="./chat.html" ><span class="ico">💬</span>Chat</a></nav>
 
-</body></html>
+<script id="buyzo-menu-script">
+(()=>{const openBtn=document.getElementById('menuOpen'),closeBtn=document.getElementById('menuClose'),drawer=document.getElementById('buyzoDrawer'),scrim=document.getElementById('menuScrim');if(!openBtn||!drawer||!scrim)return;
+function openMenu(){scrim.hidden=false;requestAnimationFrame(()=>{scrim.classList.add('open');drawer.classList.add('open')});drawer.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';closeBtn.focus()}
+function closeMenu(){scrim.classList.remove('open');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';setTimeout(()=>{if(!drawer.classList.contains('open'))scrim.hidden=true},220);openBtn.focus()}
+openBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);scrim.addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeMenu()});drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')==='./index.html#search'){setTimeout(()=>document.getElementById('search')?.focus(),80)}closeMenu()}));
+})();
+</script></body></html>
