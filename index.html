@@ -71,6 +71,37 @@ main{padding-top:7px}
 .hero-search .refresh-btn{display:none}
 #status.status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:700px){.sitehead.compact-home-head{height:58px;min-height:58px;padding:5px 12px}.home-bz-logo{width:38px;height:38px;font-size:20px}.sitehead.compact-home-head .menu-trigger{width:38px;height:38px}.hero-search{flex-wrap:nowrap;margin-bottom:8px}.hero-search .searchbox{flex-basis:auto;min-width:0;flex:1}.searchbox input{min-width:0;font-size:13px}.hero-search button{flex:0 0 auto;padding:9px 10px}main{padding:6px 10px 12px}}
+
+/* Focused homepage refinements: keep catalogue cards full-sized */
+.home-bz-logo span:last-child{font-size:.78em;align-self:center;letter-spacing:-1.5px}
+.sitehead.compact-home-head{gap:9px}
+.sitehead.compact-home-head .home-bz-logo{margin:0;flex:0 0 42px}
+.sitehead.compact-home-head .menu-trigger{order:3;flex:0 0 38px}
+.sitehead.compact-home-head .admin-link{order:4;white-space:nowrap}
+.sitehead.compact-home-head .hero-search{order:2;flex:1 1 auto;width:auto;min-width:0;margin:0;padding:4px 5px;gap:3px;box-shadow:none;border:1px solid #e3eae1;background:#f8faf7;border-radius:13px}
+.sitehead.compact-home-head .hero-search .searchbox{min-width:0;flex:1;padding-left:4px;font-size:19px}
+.sitehead.compact-home-head .hero-search .searchbox input{width:100%;min-width:0;font-size:13px;padding:8px 2px}
+.sitehead.compact-home-head .hero-search #settingsToggle{flex:0 0 32px;width:32px;padding:8px 0;font-size:0;border-radius:9px}
+.sitehead.compact-home-head .hero-search #settingsToggle::before{content:"⚙";font-size:16px}
+.sitehead.compact-home-head .hero-search .refresh-btn{display:none}
+.sitehead.compact-home-head .search-suggestions{top:calc(100% + 8px);left:0;right:-45px}
+.card .image-frame{margin-bottom:2px}
+.card .image-frame .image-note{bottom:3px}
+.card .product-tap>p.muted:first-of-type{margin-top:2px;margin-bottom:3px}
+.card h3{margin-top:3px;margin-bottom:5px}
+@media(max-width:700px){
+ .sitehead.compact-home-head{height:auto;min-height:62px;padding:7px 10px;gap:7px}
+ .sitehead.compact-home-head .home-bz-logo{width:38px;height:38px;flex-basis:38px;font-size:20px}
+ .sitehead.compact-home-head .menu-trigger{width:35px;height:38px;flex-basis:35px;font-size:22px}
+ .sitehead.compact-home-head .hero-search{flex-wrap:nowrap;min-width:0}
+ .sitehead.compact-home-head .hero-search .searchbox{flex-basis:0;min-width:0}
+ .sitehead.compact-home-head .hero-search .searchbox input{font-size:12px}
+ .sitehead.compact-home-head .hero-search #settingsToggle{flex-basis:28px;width:28px}
+ .sitehead.compact-home-head .admin-link{font-size:11px;padding:5px 2px}
+ .card .image-frame{height:166px}
+ .card .image-frame img{height:150px!important}
+}
+
 </style><style id="buyzo-refresh">
 /* Buyzo storefront refinement: mobile-first, clear hierarchy, accessible focus */
 :root{scroll-behavior:smooth}
@@ -106,7 +137,7 @@ main{padding-top:7px}
 </style><style id="buyzo-menu-style">
 .menu-trigger{width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #e1e9e1;border-radius:12px;background:#f5f8f3;color:#176b4d;font-size:24px;display:inline-flex;align-items:center;justify-content:center}
 .sitehead .brand{flex-shrink:0}.menu-scrim{position:fixed;inset:0;background:#10251bb0;z-index:200;opacity:0;pointer-events:none;transition:opacity .18s}.menu-scrim.open{opacity:1;pointer-events:auto}.buyzo-drawer{position:fixed;z-index:201;top:0;bottom:0;left:0;width:min(330px,88vw);background:#fff;box-shadow:12px 0 35px #0002;transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto;padding:0 14px calc(20px + env(safe-area-inset-bottom))}.buyzo-drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 4px 16px;border-bottom:1px solid #e5ebe3}.drawer-brand{font-size:27px;font-weight:950;letter-spacing:-1px;color:#176b4d}.drawer-close{background:#edf5ef;color:#176b4d;font-size:22px;padding:5px 12px}.drawer-label{font-size:10px;letter-spacing:1.3px;font-weight:850;color:#78867b;margin:18px 8px 7px}.drawer-link{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:11px;text-decoration:none;color:#23372b;font-size:14px;font-weight:650}.drawer-link:hover,.drawer-link:focus-visible{background:#edf6ee;color:#176b4d}.drawer-link .drawer-icon{width:25px;text-align:center;font-size:19px}.drawer-link.admin{background:#176b4d;color:white;margin-top:10px}.drawer-link.admin:hover{background:#12563d}.drawer-foot{margin-top:auto;padding:18px 8px 0;color:#738075;font-size:11px;line-height:1.5}@media(prefers-reduced-motion:reduce){.buyzo-drawer,.menu-scrim{transition:none}}
-</style><style id="guest-browsing-prompt">.delayed-signin[hidden]{display:none!important}#guestSigninPrompt{position:fixed;z-index:120;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:#fff;border:1px solid #dce9df;border-radius:16px;box-shadow:0 12px 36px #163d2a30;padding:14px 15px;display:flex;align-items:center;gap:12px}#guestSigninPrompt[hidden]{display:none!important}.guest-prompt-copy{flex:1;min-width:0}.guest-prompt-copy strong{display:block;color:#176b4d;font-size:14px}.guest-prompt-copy p{font-size:12px;color:#647268;margin:4px 0 0;line-height:1.4}.guest-prompt-actions{display:flex;gap:7px;align-items:center}.guest-prompt-actions a{white-space:nowrap;text-decoration:none;background:#176b4d;color:white;border-radius:9px;padding:10px 11px;font-size:12px;font-weight:800}.guest-prompt-actions button{padding:8px 10px;background:#edf5ef;color:#176b4d}@media(max-width:420px){#guestSigninPrompt{left:8px;right:8px;padding:11px;gap:8px}.guest-prompt-actions{flex-direction:column;align-items:stretch}.guest-prompt-actions a{text-align:center;padding:8px}}@media(prefers-reduced-motion:reduce){#guestSigninPrompt{scroll-behavior:auto}}</style></head><body><header class="sitehead compact-home-head"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Open Buyzo menu" aria-controls="buyzoDrawer" aria-expanded="false">☰</button><a class="home-bz-logo" href="./index.html" aria-label="Buyzo home"><span>B</span><span>Z</span></a><a class="admin-link delayed-signin" href="./login.html" id="headerSignIn" hidden>Sign in</a></header><div class="menu-scrim" id="menuScrim" hidden></div>
+</style><style id="guest-browsing-prompt">.delayed-signin[hidden]{display:none!important}#guestSigninPrompt{position:fixed;z-index:120;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:#fff;border:1px solid #dce9df;border-radius:16px;box-shadow:0 12px 36px #163d2a30;padding:14px 15px;display:flex;align-items:center;gap:12px}#guestSigninPrompt[hidden]{display:none!important}.guest-prompt-copy{flex:1;min-width:0}.guest-prompt-copy strong{display:block;color:#176b4d;font-size:14px}.guest-prompt-copy p{font-size:12px;color:#647268;margin:4px 0 0;line-height:1.4}.guest-prompt-actions{display:flex;gap:7px;align-items:center}.guest-prompt-actions a{white-space:nowrap;text-decoration:none;background:#176b4d;color:white;border-radius:9px;padding:10px 11px;font-size:12px;font-weight:800}.guest-prompt-actions button{padding:8px 10px;background:#edf5ef;color:#176b4d}@media(max-width:420px){#guestSigninPrompt{left:8px;right:8px;padding:11px;gap:8px}.guest-prompt-actions{flex-direction:column;align-items:stretch}.guest-prompt-actions a{text-align:center;padding:8px}}@media(prefers-reduced-motion:reduce){#guestSigninPrompt{scroll-behavior:auto}}</style></head><body><header class="sitehead compact-home-head"><a class="home-bz-logo" href="./index.html" aria-label="Buyzo home"><span>B</span><span>z</span></a><button class="menu-trigger" id="menuOpen" type="button" aria-label="Open Buyzo menu" aria-controls="buyzoDrawer" aria-expanded="false">☰</button><a class="admin-link delayed-signin" href="./login.html" id="headerSignIn" hidden>Sign in</a></header><div class="menu-scrim" id="menuScrim" hidden></div>
 <aside class="buyzo-drawer" id="buyzoDrawer" aria-label="Buyzo navigation" aria-hidden="true">
  <div class="drawer-head"><div class="drawer-brand">buy<span style="color:#f0a12b">zo</span>.</div><button class="drawer-close" id="menuClose" type="button" aria-label="Close menu">×</button></div>
  <div class="drawer-label">SHOP</div>
@@ -224,4 +255,8 @@ openBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',clo
 })();
 </script><script id="guest-signin-delay">
 (()=>{const link=document.getElementById('headerSignIn'),prompt=document.getElementById('guestSigninPrompt'),dismiss=document.getElementById('dismissGuestPrompt');if(!link||!prompt)return;let elapsed=0,last=Date.now();const tick=()=>{const now=Date.now();if(document.visibilityState==='visible')elapsed+=now-last;last=now;if(elapsed>=120000){link.hidden=false;prompt.hidden=false;clearInterval(timer)}};const timer=setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{last=Date.now()});dismiss?.addEventListener('click',()=>{prompt.hidden=true});})();
-</script></body></html>
+</script>
+<script id="buyzo-header-search-layout">
+(()=>{const header=document.querySelector('.sitehead.compact-home-head'),search=document.querySelector('main .hero-search'),logo=header?.querySelector('.home-bz-logo'),menu=header?.querySelector('#menuOpen');if(header&&search&&logo&&menu){search.classList.add('header-search');header.insertBefore(search,menu);}})();
+</script>
+</body></html>
